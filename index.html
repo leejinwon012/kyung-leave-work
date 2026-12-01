@@ -81,6 +81,85 @@
             .flex-container { flex-direction: column; gap: 0; }
             .flex-child { width: 100%; }
         }
+
+        /* 실적 카운터 스타일 (한 줄 정렬 최적화) */
+        .counter-card {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin: 0 auto 20px auto;
+            max-width: 700px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            box-sizing: border-box;
+        }
+        .counter-items {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: nowrap;
+        }
+        .counter-box {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #f8f9fa;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            white-space: nowrap;
+        }
+        .counter-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #495057;
+        }
+        .counter-val {
+            font-size: 15px;
+            font-weight: 800;
+            color: #007bff;
+            min-width: 20px;
+            text-align: center;
+        }
+        .cnt-btn {
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.15s;
+        }
+        .cnt-plus { background: #e7f1ff; color: #007bff; }
+        .cnt-plus:hover { background: #cce0ff; }
+        .cnt-minus { background: #eee; color: #666; }
+        .cnt-minus:hover { background: #ddd; }
+        .reset-btn {
+            padding: 7px 11px;
+            background: #fff0f3;
+            color: #d63384;
+            border: 1px solid #ffc2d1;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .reset-btn:hover { background: #ffe0e6; }
+
+        /* 모바일 화면에서만 줄바꿈 허용 */
+        @media (max-width: 650px) {
+            .counter-card { flex-wrap: wrap; }
+            .counter-items { flex-wrap: wrap; }
+        }
     </style>
 </head>
 <body>
@@ -88,6 +167,31 @@
     <div class="card" style="max-width: 700px; margin-left: auto; margin-right: auto;">
         <div class="today-message right-top">💡 회의?! 기분 좋은 말?! 기모찌 안하기만 해봐 먹고 싶은거 생각나면 말해주기 </div>
         <h2>📋 정보 통합 입력</h2>
+
+        <!-- 오늘의 업무 카운터 -->
+        <div class="counter-card">
+            <div class="counter-items">
+                <div class="counter-box">
+                    <span class="counter-label">📞 관리콜</span>
+                    <button class="cnt-btn cnt-minus" onclick="updateCount('manage', -1)">-</button>
+                    <span class="counter-val" id="cnt_manage">0</span>
+                    <button class="cnt-btn cnt-plus" onclick="updateCount('manage', 1)">+</button>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">🔍 검수콜</span>
+                    <button class="cnt-btn cnt-minus" onclick="updateCount('inspect', -1)">-</button>
+                    <span class="counter-val" id="cnt_inspect">0</span>
+                    <button class="cnt-btn cnt-plus" onclick="updateCount('inspect', 1)">+</button>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">✨ 코라솔</span>
+                    <button class="cnt-btn cnt-minus" onclick="updateCount('corasol', -1)">-</button>
+                    <span class="counter-val" id="cnt_corasol">0</span>
+                    <button class="cnt-btn cnt-plus" onclick="updateCount('corasol', 1)">+</button>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetCounts()">🔄 초기화</button>
+        </div>
         <div class="input-grid">
             <div class="input-group" style="grid-column: span 2;">
                 <label>통신사 선택</label>
@@ -1108,6 +1212,40 @@
 
         function toggleCorasolUI() {
         }
+        // ==========================================
+        // 업무 횟수 카운터 (localStorage 영구 저장)
+        // ==========================================
+        const COUNT_STORAGE_KEY = 'gyeongi_work_counts_v1';
+
+        function loadCounts() {
+            const saved = localStorage.getItem(COUNT_STORAGE_KEY);
+            return saved ? JSON.parse(saved) : { manage: 0, inspect: 0, corasol: 0 };
+        }
+
+        function renderCounts() {
+            const counts = loadCounts();
+            document.getElementById('cnt_manage').innerText = counts.manage;
+            document.getElementById('cnt_inspect').innerText = counts.inspect;
+            document.getElementById('cnt_corasol').innerText = counts.corasol;
+        }
+
+        function updateCount(type, delta) {
+            const counts = loadCounts();
+            counts[type] = Math.max(0, (counts[type] || 0) + delta); // 0 미만 방지
+            localStorage.setItem(COUNT_STORAGE_KEY, JSON.stringify(counts));
+            renderCounts();
+        }
+
+        function resetCounts() {
+            if (confirm("관리콜 / 검수콜 / 코라솔 횟수를 모두 0으로 초기화할까요?")) {
+                const zeroCounts = { manage: 0, inspect: 0, corasol: 0 };
+                localStorage.setItem(COUNT_STORAGE_KEY, JSON.stringify(zeroCounts));
+                renderCounts();
+            }
+        }
+
+        // 페이지 열릴 때 저장된 횟수 불러오기
+        window.addEventListener('DOMContentLoaded', renderCounts);
     </script>
 </body>
 </html>
