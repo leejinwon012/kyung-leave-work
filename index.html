@@ -371,6 +371,13 @@
                                 <option value="N">실패</option>
                             </select>
                         </div>
+                        <div class="input-group">
+                            <label>재가입 및 번호이동 선택</label>
+                            <select id="joinType" onchange="updateAdminMsg()">
+                                <option value="재가입" selected>재가입</option>
+                                <option value="번호이동">번호이동</option>
+                            </select>
+                        </div>
 
                         <div class="input-group full-width">
                             <label>유심인식여부</label>
@@ -1170,10 +1177,11 @@
             const upcell = document.getElementById('upcellResult').value;
             const usim = document.getElementById('usimYn').value;
             const corasolRes = document.getElementById('corasolResult').value;
+            const joinType = document.getElementById('joinType').value;
 
             const title = '[1차 관리콜이력]';
 
-            const callMsg = `${title}\n고객명/담당자 : ${userCall} / ${staffCall}\n- 개통통신사 : ${carrierInput}\n- 고객연락처 : ${callPhone}\n- 요금제변경일 : ${date}\n- 변경요금제 : ${plan}\n- 중고폰반납 : ${ret}\n- 반납안내여부 : ${guide}\n- 건식업셀결과 : ${upcell}\n- 코라솔결과 : ${corasolRes}\n- 유심인식여부 : ${usim}`;
+            const callMsg = `${title}\n고객명/담당자 : ${userCall} / ${staffCall}\n- 개통통신사 : ${carrierInput} ${joinType}\n- 고객연락처 : ${callPhone}\n- 요금제변경일 : ${date}\n- 변경요금제 : ${plan}\n- 중고폰반납 : ${ret}\n- 반납안내여부 : ${guide}\n- 건식업셀결과 : ${upcell}\n- 코라솔결과 : ${corasolRes}\n- 유심인식여부 : ${usim}`;
             document.getElementById('callResult').innerText = callMsg;
             // --------------------------------------------------
 
