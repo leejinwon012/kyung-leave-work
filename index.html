@@ -356,10 +356,9 @@
                             </select>
                         </div>
                         <div class="input-group">
-                            <label>건식업셀결과</label>
+                            <label>보험업셀결과</label>
                             <select id="upcellResult" onchange="updateAdminMsg()">
-                                <option value="미대상" selected>미대상</option>
-                                <option value="성공">성공</option>
+                                <option value="성공" selected>성공</option>
                                 <option value="실패">실패</option>
                             </select>
                         </div>
@@ -1181,7 +1180,7 @@
 
             const title = '[1차 관리콜이력]';
 
-            const callMsg = `${title}\n고객명/담당자 : ${userCall} / ${staffCall}\n- 개통통신사 : ${carrierInput} ${joinType}\n- 고객연락처 : ${callPhone}\n- 요금제변경일 : ${date}\n- 변경요금제 : ${plan}\n- 중고폰반납 : ${ret}\n- 반납안내여부 : ${guide}\n- 건식업셀결과 : ${upcell}\n- 코라솔결과 : ${corasolRes}\n- 유심인식여부 : ${usim}`;
+            const callMsg = `${title}\n- 고객명/담당자 : ${userCall} / ${staffCall}\n- 개통통신사 : ${carrierInput} ${joinType}\n- 고객연락처 : ${callPhone}\n- 요금제변경일 : ${date}\n- 변경요금제 : ${plan}\n- 중고폰반납 : ${ret}\n- 반납안내여부 : ${guide}\n- 보험업셀결과 : ${upcell}\n- 코라솔결과 : ${corasolRes}\n- 유심인식여부 : ${usim}`;
             document.getElementById('callResult').innerText = callMsg;
             // --------------------------------------------------
 
